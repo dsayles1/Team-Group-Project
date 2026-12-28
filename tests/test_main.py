@@ -1,3 +1,7 @@
+import subprocess
+import sys
+from main import main_menu, handle_choice
+
 from main import main_menu, handle_choice
 
 def test_main_menu_display(capsys):
@@ -42,3 +46,29 @@ def test_invalid_selection(capsys):
 
     assert "Invalid option." in captured.out
     assert result is True
+
+def test_internet_selection():
+    result = subprocess.run(
+        [sys.executable, "-c",
+         "from main import handle_choice; handle_choice('2')"],
+        input="3\n",
+        text=True,
+        capture_output=True,
+        timeout=5
+    )
+
+    assert result.returncode == 0
+    assert "Search Options:" in result.stdout
+    
+def test_tasks_selection():
+    result = subprocess.run(
+        [sys.executable, "-c",
+         "from main import handle_choice; handle_choice('3')"],
+        input="0\n",
+        text=True,
+        capture_output=True,
+        timeout=5
+    )
+
+    assert result.returncode == 0
+    assert "View Tasks" in result.stdout        

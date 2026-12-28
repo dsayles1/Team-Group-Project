@@ -52,5 +52,6 @@ def use_internet():
         else:
             print("ENTER A VALID INPUT!")
 
-use_internet()
+if __name__ == "__main__":
+    use_internet()
 

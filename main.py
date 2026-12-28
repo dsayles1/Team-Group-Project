@@ -1,4 +1,6 @@
 from ascii_magic import AsciiArt
+from internet import use_internet
+from tasks import run_menu as tasks_menu
 
 GOLD = "\033[93m"
 BLUE = "\033[94m"
@@ -27,9 +29,9 @@ def handle_choice(choice):
     if choice == "1":
         print("Opening Contacts...")
     elif choice == "2":
-        print("Internet Search...")
+        use_internet()
     elif choice == "3":
-        print("Opening Task Manager...")
+        tasks_menu()
     elif choice == "4":
         print("Exiting...")
         return False
