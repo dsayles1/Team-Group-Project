@@ -11,6 +11,7 @@ def remove_contact(number):
     for i in range(len(contacts)):
         if number == contacts[i]["number"]:
             contacts.pop(i)
+            break
         else:
             print("contact not found")
 
@@ -20,20 +21,23 @@ def read_contacts():
 def update_contact():
     name = input("Enter name (press \"Enter\" to skip)")
     number = input("Enter number (press\"Enter\" to skip)")
+    found = False
     
-    target = NULL
     if name:
         for i in range(len(contacts)):
             if name == contacts[i]["name"]:
                 target = i
-        print("contact found!")
+                print("contact found!")
+                found = True
     elif number:
         for i in range(len(contacts)):
             if number == contacts[i]["number"]:
                 target = i
-        print("contact found!")
-    else:
+                print("contact found!")
+                found = True
+    if not found:
         print("contact does not exist")
+        return
     
     new_name = input("Enter new name (press \"Enter\" to skip)")
     new_number = input("Enter new number (press\"Enter\" to skip)")
